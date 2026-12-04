@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101027">
+    <title>NovaCalc | Premium Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="app-container">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="NovaCalc home">
+                <span class="brand-icon">✦</span>
+                <span>Nova<span class="brand-accent">Calc</span></span>
+            </a>
+
+            <div class="header-actions">
+                <button class="icon-btn" id="historyToggle"
+                    aria-label="Open calculation history" title="History">◷</button>
+                <button class="icon-btn" id="themeToggle"
+                    aria-label="Switch theme" title="Switch theme">☀</button>
+            </div>
+        </header>
+
+        <section class="calculator-card" aria-label="Calculator">
+            <div class="card-heading">
+                <div>
+                    <p class="eyebrow">SMART CALCULATOR</p>
+                    <h1>Calculate <span>anything.</span></h1>
+                </div>
+                <div class="status-dot" title="Ready"></div>
+            </div>
+
+            <div class="mode-row">
+                <div class="mode-switch" role="group" aria-label="Calculator mode">
+                    <button class="mode-btn active" data-mode="standard">Standard</button>
+                    <button class="mode-btn" data-mode="scientific">Scientific</button>
+                    <span class="mode-indicator"></span>
+                </div>
+                <span class="mode-label" id="modeLabel">STANDARD MODE</span>
+            </div>
+
+            <div class="display" aria-live="polite">
+                <div class="display-top">
+                    <span id="memoryIndicator"></span>
+                    <span id="angleIndicator">DEG</span>
+                </div>
+
+                <div class="expression" id="expression">0</div>
+
+                <div class="result-row">
+                    <span class="result-equals">=</span>
+                    <div class="result" id="result">0</div>
+                    <button class="copy-btn" id="copyBtn"
+                        aria-label="Copy result" title="Copy result">▢</button>
+                </div>
+            </div>
+
+            <div class="utility-row">
+                <button class="utility-btn" data-action="memory-clear">MC</button>
+                <button class="utility-btn" data-action="memory-recall">MR</button>
+                <button class="utility-btn" data-action="memory-add">M+</button>
+                <button class="utility-btn" data-action="memory-subtract">M−</button>
+                <button class="utility-btn angle-btn" id="angleToggle">DEG</button>
+            </div>
+
+            <section class="scientific-grid" id="scientificGrid"
+                aria-label="Scientific functions" hidden>
+                <button data-value="sin(">sin</button>
+                <button data-value="cos(">cos</button>
+                <button data-value="tan(">tan</button>
+                <button data-value="log(">log</button>
+                <button data-value="ln(">ln</button>
+
+                <button data-value="sqrt(">√</button>
+                <button data-value="^2">x²</button>
+                <button data-value="^3">x³</button>
+                <button data-value="^">xʸ</button>
+                <button data-value="!">n!</button>
+
+                <button data-value="(">(</button>
+                <button data-value=")">)</button>
+                <button data-value="pi">π</button>
+                <button data-value="e">e</button>
+                <button data-action="percent">%</button>
+            </section>
+
+            <section class="keypad" aria-label="Calculator keypad">
+                <button class="key function-key" data-action="clear">AC</button>
+                <button class="key function-key" data-action="delete"
+                    aria-label="Delete last digit">⌫</button>
+                <button class="key function-key" data-action="sign">±</button>
+                <button class="key operator-key" data-value="/">÷</button>
+
+                <button class="key number-key" data-value="7">7</button>
+                <button class="key number-key" data-value="8">8</button>
+                <button class="key number-key" data-value="9">9</button>
+                <button class="key operator-key" data-value="*">×</button>
+
+                <button class="key number-key" data-value="4">4</button>
+                <button class="key number-key" data-value="5">5</button>
+                <button class="key number-key" data-value="6">6</button>
+                <button class="key operator-key" data-value="-">−</button>
+
+                <button class="key number-key" data-value="1">1</button>
+                <button class="key number-key" data-value="2">2</button>
+                <button class="key number-key" data-value="3">3</button>
+                <button class="key operator-key" data-value="+">+</button>
+
+                <button class="key number-key zero-key" data-value="0">0</button>
+                <button class="key number-key" data-value=".">.</button>
+                <button class="key equals-key" data-action="calculate">=</button>
+            </section>
+
+            <footer class="calculator-footer">
+                <span>✦ Precision meets simplicity</span>
+                <span>NovaCalc v1.0</span>
+            </footer>
+        </section>
+
+        <p class="page-caption">Designed for smarter calculations.</p>
+    </main>
+
+    <aside class="history-panel" id="historyPanel"
+        aria-label="Calculation history" aria-hidden="true">
+        <div class="history-header">
+            <div>
+                <p class="eyebrow">YOUR ACTIVITY</p>
+                <h2>History</h2>
+            </div>
+            <button class="icon-btn" id="closeHistory"
+                aria-label="Close history">✕</button>
+        </div>
+
+        <div class="history-list" id="historyList">
+            <p class="empty-history">No calculations yet.</p>
+        </div>
+
+        <button class="clear-history-btn" id="clearHistory">
+            Clear history
+        </button>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
